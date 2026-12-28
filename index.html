@@ -1,9 +1,9 @@
 <!doctype html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gerbang</title>
+<title>gate</title>
 <style>body{font:18px sans-serif;max-width:420px;margin:auto;padding:16px;min-height:100vh;box-sizing:border-box;text-align:center;color:#fff;background:linear-gradient(150deg,#1d2b64,#5b3b8c,#0f7c8c) fixed}button,input{width:100%;box-sizing:border-box;padding:16px;margin:6px 0;font-size:18px;color:#fff;background:#ffffff1f;border:1px solid #ffffff59;border-radius:18px}button:active{background:#7ff6}input::placeholder{color:#ddd}details{text-align:left}</style>
-<h2>Pintu Gerbang</h2>
-<p id="st">Belum tersambung</p>
+<h2>GATE</h2>
+<p id="st">disconnected</p>
 <div id="pos" style="padding:20px;margin:8px 0;border-radius:10px;color:#fff;background:#777;font-weight:bold">Posisi tidak diketahui</div><p id="msg"></p>
 <button data-c="SETENGAH">OPEN HALF</button>
 <button data-c="BUKA">FULL OPEN</button>
@@ -12,7 +12,7 @@
 <details><summary>configure</summary>
 <input id="host" placeholder="Alamat broker"><input id="port" placeholder="Port WebSocket" value="8084">
 <input id="user" placeholder="Username MQTT"><input id="pass" type="password" placeholder="Password MQTT">
-<input id="base" placeholder="Nama topik" value="gerbang"><button id="save">Simpan &amp; sambungkan</button></details>
+<input id="base" placeholder="Nama topik" value="gerbang"><button id="save">save &amp; connecting</button></details>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
 const $ = id => document.getElementById(id), F = ['host','port','user','pass','base'];
@@ -27,7 +27,7 @@ function connect() {
   c = mqtt.connect(`wss://${s.host}:${s.port}/mqtt`, { username: s.user, password: s.pass });
   c.on('connect', () => c.subscribe([base + '/online', base + '/status', base + '/posisi']));
   c.on('message', (t, m) => {
-    if (t.endsWith('/online')) { on = m.toString() === '1'; $('st').textContent = on ? 'Gerbang online' : 'Gerbang offline'; if (!on) showPos(); }
+    if (t.endsWith('/online')) { on = m.toString() === '1'; $('st').textContent = on ? 'gate online' : 'gate offline'; if (!on) showPos(); }
     else if (t.endsWith('/posisi')) showPos(m.toString());
     else $('msg').textContent = m.toString();
   });
